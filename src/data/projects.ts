@@ -43,21 +43,57 @@ export const projects = [
     slug: 'stratux',
     number: '03',
     category: 'AEROSPACE · EMBEDDED SYSTEMS',
-    title: 'Stratux EU — aviation traffic receiver',
-    short: 'A Raspberry Pi-based traffic-awareness system integrating European 1090 MHz and 868 MHz reception, GPS and cockpit display software.',
-    description: 'Built and configured a European aviation traffic receiver intended to provide situational-awareness data to a tablet running SkyDemon. The project combines radio-frequency hardware, Linux, GPS, data parsing and cockpit integration.',
-    role: 'Hardware integration and software development',
-    stack: ['Raspberry Pi 4', 'Python', '1090 MHz ADS-B', '868 MHz OGN/FLARM', 'u-blox NEO-M8', 'GDL 90'],
+    title: 'Stratux EU — custom hardware & traffic analysis',
+    short: 'A customised European Stratux receiver with a bespoke enclosure, SkyDemon connectivity fix, GDL 90 processing and independent traffic-conflict analysis.',
+    description: 'Integrated and configured an open-source Stratux EU aviation traffic receiver around a Raspberry Pi, European-band radio hardware and GPS. My contribution focused on the physical implementation, custom enclosure, cockpit integration and additional software around the receiver — including a local keep-alive service and Python traffic-analysis tools.',
+    role: 'Hardware integration, enclosure design and supplementary software',
+    stack: ['Raspberry Pi 4', 'Python', '1090 MHz ADS-B', '868 MHz OGN/FLARM', 'u-blox NEO-M8', 'GDL 90', 'UDP', 'systemd', 'KML/CSV/JSONL'],
     details: [
-      'Integrated 1090 MHz ADS-B reception and an 868 MHz receiver path for European traffic ecosystems.',
-      'Added a u-blox NEO-M8 GPS receiver and external antenna for position and time data.',
-      'Worked with GDL 90 traffic messages and Python utilities for traffic processing.',
-      'Configured the system for use with SkyDemon over its local Wi-Fi network.'
+      'Selected, sourced, assembled and configured the Raspberry Pi, 1090 MHz ADS-B and 868 MHz OGN/FLARM reception hardware, together with a u-blox NEO-M8 GPS receiver and antenna.',
+      'Designed and fabricated a custom enclosure to package the electronics into a practical portable unit.',
+      'Integrated the receiver with SkyDemon over the local Wi-Fi network and worked with its GDL 90 data interface.',
+      'Diagnosed a connectivity issue in which the receiver treated the tablet application as idle, interrupting the expected stream of data.',
+      'Wrote an additional local keep-alive service that generates heartbeat traffic locally to keep the application session active and prompt continued GDL 90 output to SkyDemon.',
+      'Developed supplementary Python tooling to inspect and forward GDL 90 UDP traffic, independently of the upstream Stratux receiver implementation.',
+      'Implemented traffic-conflict analysis using geographic distance (Haversine), relative motion and Closest Point of Approach (CPA) calculations.',
+      'Added traffic-alert logic based on relative bearing, range, altitude separation and predicted CPA.',
+      'Built flight-data logging utilities to export ownship GPS tracks and related data in CSV, JSONL and KML formats, with Linux systemd integration for automatic service startup.'
     ],
-    outcome: 'A working receiver build used as a personal aviation electronics project.',
-    learning: 'The project provided hands-on experience with RF integration, serial and network interfaces, embedded Linux, data protocols and the practical constraints of airborne equipment.',
-    linkLabel: 'Code repository (private)',
-    link: ''
+    technicalSections: [
+      {
+        title: 'GDL 90 connectivity & keep-alive',
+        intro: 'A practical interoperability fix for the connection between Stratux and SkyDemon.',
+        bullets: [
+          'Investigated why the tablet was being treated as a sleeping or inactive client.',
+          'Added a small service that sends heartbeat packets to the local endpoint, stimulating the receiver software to maintain its client activity and continue transmitting GDL 90 data.',
+          'Kept this change separate from the core Stratux project rather than presenting it as an original implementation of the receiver software.'
+        ]
+      },
+      {
+        title: 'Traffic-conflict analysis',
+        intro: 'Supplementary Python processing of traffic data to estimate relative aircraft motion.',
+        bullets: [
+          'Extracted and processed traffic information from GDL 90 messages.',
+          'Used Haversine distance calculations to estimate separation between geographic positions.',
+          'Combined relative position and velocity to estimate Closest Point of Approach (CPA).',
+          'Generated advisory traffic alerts using relative bearing, range, altitude difference and predicted CPA.'
+        ]
+      },
+      {
+        title: 'Flight-data logging',
+        intro: 'Supporting tools for recording and reviewing ownship position data.',
+        bullets: [
+          'Logged GPS information to CSV and JSONL formats.',
+          'Exported track data as KML for review in mapping applications.',
+          'Used systemd services to automate execution on the Raspberry Pi.'
+        ]
+      }
+    ],
+    attribution: 'The receiver is based on the open-source Stratux project and its community-developed European configuration. I did not write the core Stratux receiver software. My work was the hardware selection and assembly, custom enclosure, configuration and integration, plus the supplementary keep-alive, GDL 90 processing, traffic-analysis and logging tools described here.',
+    outcome: 'A working, custom-packaged European traffic receiver integrated with SkyDemon, complemented by independent software for connection maintenance, traffic-conflict estimation and flight-data logging.',
+    learning: 'This project developed practical skills in RF hardware integration, embedded Linux, UDP networking, binary aviation data protocols, geographic calculations and real-world system debugging. It also reinforced the importance of clearly separating upstream open-source functionality from original integration work and additions.',
+    linkLabel: 'StratuxCode repository',
+    link: 'https://github.com/Cesarwee33/StratuxCode'
   },
   {
     slug: 'flight-data',
