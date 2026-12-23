@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../data/projects';
+---
+<BaseLayout>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="/">CM<span>.</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#work">Selected work</a>
+        <a href="#about">About</a>
+        <a href="#approach">Approach</a>
+        <a class="nav-cta" href="#contact">Get in touch ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">Engineering · Research · Prototyping</div>
+            <h1>Building at the intersection of <em>physics</em> and engineering.</h1>
+            <p class="hero-copy">I’m Cesare Mencarini, an Aerospace Engineering student at Politecnico di Torino. I work across nuclear engineering, aerospace systems, embedded electronics and computational modelling — from first-principles code to physical prototypes.</p>
+            <div class="hero-actions">
+              <a class="button" href="#work">Explore selected work <span>↘</span></a>
+              <a class="button secondary" href="https://github.com/Cesarwee33" target="_blank" rel="noreferrer">GitHub profile ↗</a>
+            </div>
+          </div>
+          <aside class="hero-aside">
+            <div><div class="label">Currently</div><div class="value">Aerospace Engineering</div></div>
+            <div><div class="label">Institution</div><div class="value">Politecnico di Torino</div></div>
+            <div><div class="label">Areas of interest</div><div class="value">Nuclear · Aerospace · Robotics</div></div>
+            <div class="status"><span class="dot"></span> Open to research and engineering opportunities</div>
+          </aside>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>6+</strong><span>Featured projects</span></div>
+          <div class="stat"><strong>8 years</strong><span>CAD & digital fabrication</span></div>
+          <div class="stat"><strong>Hardware</strong><span>Built and tested</span></div>
+          <div class="stat"><strong>Software</strong><span>Modelled and developed</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="eyebrow">01 / Selected work</div><h2>Projects with a physical<br/>and computational edge.</h2></div>
+          <p class="section-intro">A selection of engineering work spanning experimental systems, numerical modelling, embedded software and applied machine learning.</p>
+        </div>
+        <div class="project-grid">
+          {projects.map((project) => (
+            <a class="project-card" href={`/projects/${project.slug}/`}>
+              <div class="card-top"><span class="card-number">{project.number} / 06</span><span class="card-category">{project.category}</span></div>
+              <h3>{project.title}</h3>
+              <p>{project.short}</p>
+              <div class="card-bottom"><div class="chips">{project.stack.slice(0,3).map((tag) => <span class="chip">{tag}</span>)}</div><span class="arrow">↗</span></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="eyebrow">02 / About</div><h2>Curiosity, made tangible.</h2></div>
+          <p class="section-intro">I enjoy working where disciplines meet — where understanding the physics is only the beginning, and the next step is to make something work.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>My engineering interests are deliberately broad. Aerospace gives me a systems-level perspective; nuclear engineering draws me towards radiation transport, energy systems and the physics beneath the technology. Robotics and electronics let me turn ideas into working hardware.</p>
+            <p>Much of my learning has come through building: designing parts, wiring sensors, writing control software, debugging interfaces and iterating when a prototype does not behave as expected.</p>
+            <p>I am particularly interested in postgraduate research that combines rigorous physical modelling with practical engineering.</p>
+          </div>
+          <div class="principles">
+            <div class="principle"><span class="num">01</span><div><h3>Understand the system</h3><p>Start with the underlying physics, requirements and constraints before choosing an implementation.</p></div></div>
+            <div class="principle"><span class="num">02</span><div><h3>Build across disciplines</h3><p>Connect mechanical design, electronics, software and data rather than treating them as isolated tasks.</p></div></div>
+            <div class="principle"><span class="num">03</span><div><h3>Test honestly</h3><p>Measure outcomes, document limitations and use failures as information for the next iteration.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="shell">
+        <div class="section-head">
+          <div><div class="eyebrow">03 / Toolkit</div><h2>From equations to hardware.</h2></div>
+          <p class="section-intro">A multidisciplinary toolkit built through coursework, independent projects and iterative prototyping.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-card"><div class="tag">Computational</div><h3>Scientific computing</h3><p>Python, Fortran, C++, numerical methods, Monte Carlo modelling, data analysis and visualisation.</p></article>
+          <article class="timeline-card"><div class="tag">Physical systems</div><h3>Electronics & control</h3><p>Raspberry Pi, Arduino, sensors, serial communication, instrumentation and embedded systems.</p></article>
+          <article class="timeline-card"><div class="tag">Design & build</div><h3>Mechanical prototyping</h3><p>CAD, Rhino, KeyShot, 3D printing, mechanical integration and iterative hardware development.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="shell">
+        <div class="contact-panel">
+          <div><div class="eyebrow">04 / Contact</div><h2>Let’s talk engineering.</h2><p>For research, postgraduate opportunities or technical collaboration.</p></div>
+          <a class="button" href="https://github.com/Cesarwee33" target="_blank" rel="noreferrer">Find me on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><span>© {new Date().getFullYear()} CESARE MENCARINI</span><span>DESIGNED & BUILT WITH ASTRO · HOSTED ON GITHUB PAGES</span></div></footer>
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.navlinks');
+    toggle?.addEventListener('click', () => {
+      const open = nav?.classList.toggle('open') ?? false;
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => nav.classList.remove('open')));
+  </script>
+</BaseLayout>
