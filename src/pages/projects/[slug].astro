@@ -31,6 +31,14 @@ const { project } = Astro.props;
       <div>
         <div class="detail-block"><h2>Overview</h2><p>{project.description}</p></div>
         <div class="detail-block"><h2>Engineering work</h2><ul>{project.details.map((item) => <li>{item}</li>)}</ul></div>
+        {project.technicalSections && project.technicalSections.map((section) => (
+          <div class="detail-block">
+            <h2>{section.title}</h2>
+            <p>{section.intro}</p>
+            <ul>{section.bullets.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+        {project.attribution && <div class="detail-block"><h2>Open-source foundation & my contribution</h2><p>{project.attribution}</p></div>}
         <div class="detail-block"><h2>Outcome</h2><p>{project.outcome}</p></div>
         <div class="detail-block"><h2>Reflection</h2><p>{project.learning}</p></div>
       </div>
