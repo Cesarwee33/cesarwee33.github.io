@@ -1,5 +1,5 @@
 :root{
- color-scheme:dark;--bg:#11141e;--panel:#1b2030;--panel2:#262c40;--ink:#f0f1ff;--muted:#c0c6d9;--line:#838da9;
+ color-scheme:dark;--bg:#11141e;--panel:#1b2030;--panel2:#262c40;--ink:#f0f1ff;--muted:#c0c6d9;--line:#919bb8;
  --primary:#b6c4ff;--on-primary:#112963;--secondary:#91e2cc;--tertiary:#ffb99b;--gold:var(--primary);
  --display:'Roboto Flex',system-ui,sans-serif;--mono:'Roboto Mono',monospace;--motion:300ms cubic-bezier(.2,0,0,1);
  font:400 100%/1.55 var(--display);font-optical-sizing:auto;color:var(--ink);background:var(--bg)
