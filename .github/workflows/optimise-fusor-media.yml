@@ -1,0 +1,67 @@
+name: Optimise fusor media
+
+on:
+  push:
+    paths:
+      - 'public/images/fusor/PROCESS_IMAGES'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Extract media from LinkedIn screenshots and optimise
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import numpy as np
+
+          root = Path("public/images/fusor")
+          out = root / "optimised"
+          out.mkdir(exist_ok=True)
+          for path in sorted(root.glob("IMG_*.png")):
+              im = Image.open(path).convert("RGB")
+              a = np.asarray(im).astype(np.int16)
+              # LinkedIn's dark viewer background is close to RGB (28, 28, 30).
+              bg = np.array([28, 28, 30], dtype=np.int16)
+              changed = np.max(np.abs(a - bg), axis=2) > 34
+              row_coverage = changed.mean(axis=1)
+              active = row_coverage > 0.48
+              runs = []
+              start = None
+              for i, value in enumerate(active):
+                  if value and start is None: start = i
+                  if start is not None and (not value or i == len(active)-1):
+                      end = i if not value else i + 1
+                      if end - start >= 100: runs.append((start, end))
+                      start = None
+              if runs:
+                  y0, y1 = max(runs, key=lambda p: p[1]-p[0])
+                  region = changed[y0:y1]
+                  col_coverage = region.mean(axis=0)
+                  cols = np.where(col_coverage > 0.25)[0]
+                  if len(cols):
+                      x0, x1 = max(0, int(cols[0])-8), min(im.width, int(cols[-1])+9)
+                      if (x1-x0) > im.width * 0.35:
+                          im = im.crop((x0, y0, x1, y1))
+              im.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+              dest = out / (path.stem + ".webp")
+              im.save(dest, "WEBP", quality=84, method=6)
+              print(f"{path.name}: {Image.open(path).size} -> {im.size}, {dest.stat().st_size} bytes")
+          PY
+      - name: Commit optimised images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/fusor/optimised/*.webp
+          git commit -m "Extract and optimise IEC fusor media" || exit 0
+          git push
