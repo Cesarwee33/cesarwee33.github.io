@@ -1,6 +1,7 @@
 ---
 import ProjectImage from '../../components/ProjectImage.astro';
 import StratuxTrack from '../../components/StratuxTrack.astro';
+import { caseNotes } from '../../data/caseNotes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { projects } from '../../data/projects';
 
@@ -133,8 +134,14 @@ const photos = [
           </article>
         ) : (<div>
         <ProjectImage slug={project.slug} />
-        {(project.slug === 'stratux' || project.slug === 'robotics-control') && <div class="detail-block"><h2>Overview</h2><p>{project.slug === 'stratux' ? 'I built the receiver in April 2026 and used it for around 10 flight hours during PPL training in a Tecnam P2008. Those hours reflect use of the receiver, not validation of the experimental traffic alerts.' : project.description}</p></div>}
+        {(project.slug === 'stratux') && <div class="detail-block"><h2>Overview</h2><p>{project.slug === 'stratux' ? 'I built the receiver in April 2026 and used it for around 10 flight hours during PPL training in a Tecnam P2008. Those hours reflect use of the receiver, not validation of the experimental traffic alerts.' : project.description}</p></div>}
         <div class="detail-block"><h2>Engineering work</h2><ul>{project.details.map((item) => <li>{item}</li>)}</ul></div>
+        {caseNotes[project.slug]?.map(([heading, ...paragraphs]) => (
+          <section class="detail-block case-notes">
+            <h2>{heading}</h2>
+            {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+          </section>
+        ))}
         {project.technicalSections && project.technicalSections.map((section) => (
           <div class="detail-block">
             <h2>{section.title}</h2>
@@ -165,6 +172,9 @@ const photos = [
   <footer class="footer"><div class="shell footer-inner"><span>© {new Date().getFullYear()} CESARE MENCARINI</span><a href="/#work">BACK TO PORTFOLIO ↑</a></div></footer>
 </BaseLayout>
 <style>
+.case-notes p{max-width:70ch;margin:0 0 1.15em}
+.case-notes h2{line-height:1.25}
+
 table{width:100%;border-collapse:collapse;font:15px var(--mono)}th,td{text-align:right;border-bottom:1px solid var(--line);padding:.75rem .35rem}th{color:var(--gold)}
 
 .epq{margin:1rem 0 1.5rem;min-width:0}
