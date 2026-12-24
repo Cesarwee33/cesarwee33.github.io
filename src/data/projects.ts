@@ -4,14 +4,16 @@ export const projects = [
     number: '01',
     category: 'NUCLEAR ENGINEERING',
     title: 'IEC Fusor',
-    short: 'At 17, I built a fusor for my Extended Project Qualification in Cambridge. The apparatus produced plasma.',
-    description: 'What does it take to turn a physics project into an instrument you can observe and measure? At Cardiff Sixth Form College in Cambridge, I designed and assembled an inertial electrostatic confinement fusor and wrote the software that displayed its measurements.',
+    short: 'Designed and built an inertial electrostatic confinement fusor from the ground up for my Extended Project Qualification, integrating custom vacuum hardware, electronics and remote monitoring.',
+    description: 'Over 18 months, I designed and built an inertial electrostatic confinement (IEC) fusor as my Extended Project Qualification at Cardiff Sixth Form College. The project brought together vacuum engineering, CAD, custom electronics, embedded systems and a Python monitoring interface. I achieved a sustained plasma discharge, but did not demonstrate fusion or neutron production.',
     role: 'Project lead · design, integration and software',
-    stack: ['Python', 'Raspberry Pi 4B', 'Arduino', 'Vacuum instrumentation', 'CAD'],
+    stack: ['Python', 'Raspberry Pi 4B', 'Arduino', 'Serial communications', 'Vacuum systems', 'Pressure instrumentation', 'Custom electronics', 'CAD', '3D printing'],
     details: [
-      'I designed the stainless-steel vacuum chamber with fabrication support from a Cambridge workshop.',
-      'I integrated pressure instrumentation with two Arduino boards and a Raspberry Pi.',
-      'I wrote a Python desktop interface that converts raw readings into pressure values and plots them over time.'
+      'I designed a custom stainless-steel vacuum chamber, producing the CAD drawings for bespoke hemispheres and flanges fabricated with support from the University of Cambridge Engineering Department.',
+      'With a school grant of £5,000 — around a quarter of the amount initially requested — I combined custom-fabricated parts with second-hand vacuum equipment and revised the design to control cost.',
+      'I integrated vacuum instrumentation with two Arduino boards and a Raspberry Pi 4B, using serial communication to collect readings and coordinate the system.',
+      'When the second-hand pressure controller failed, I designed and built replacement electronics. The final controller followed three prototypes and roughly two weeks of development.',
+      'I wrote a Python remote-control and monitoring interface to display instrument readings, system status and plots.'
     ],
     technicalSections: [{
       title: 'Following one measurement',
@@ -22,9 +24,9 @@ export const projects = [
         'The interface converts the readings and shows how pressure changes over time.'
       ]
     }],
-    outcome: 'I achieved plasma during the EPQ. The experiment did not demonstrate nuclear fusion or neutron production.',
-    learning: 'The most important distinction was between what I could see and what I could prove. The visible plasma was a milestone in its own right. A claim of fusion would have required separate experimental evidence.',
-    linkLabel: 'American Nuclear Society · August 2024',
+    outcome: 'The fusor produced a sustained plasma discharge from June 2024 and was demonstrated at the Cambridge Science Festival. The experiment did not demonstrate nuclear fusion or neutron production. I received an A* for the EPQ.',
+    learning: 'The project taught me to treat the apparatus as an integrated engineering system: a change to the chamber affected fabrication, seals, procurement and schedule, while failures in off-the-shelf controllers forced me to develop custom electronics. It also reinforced the distinction between observing plasma and proving fusion, which would require separate neutron measurements.',
+    linkLabel: 'American Nuclear Society · Project coverage',
     link: 'https://www.ans.org/news/article-6304/teenagers-school-project-achieves-plasma/'
   },
   {
