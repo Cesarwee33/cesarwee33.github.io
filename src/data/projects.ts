@@ -3,21 +3,29 @@ export const projects = [
     slug: 'nuclear-systems',
     number: '01',
     category: 'NUCLEAR ENGINEERING',
-    title: 'Experimental vacuum & plasma system',
-    short: 'A multidisciplinary EPQ project combining vacuum engineering, instrumentation, embedded control and a custom Python interface.',
-    description: 'Designed and assembled an experimental fusor platform around a custom stainless-steel vacuum chamber. The project brought together mechanical design, vacuum instrumentation, high-voltage system integration and software control.',
-    role: 'Independent project — design, integration and software',
+    title: 'IEC Fusor',
+    short: 'At 17, I built a fusor for my Extended Project Qualification in Cambridge. The apparatus produced plasma.',
+    description: 'What does it take to turn a physics project into an instrument you can observe and measure? At Cardiff Sixth Form College in Cambridge, I designed and assembled an inertial electrostatic confinement fusor and wrote the software that displayed its measurements.',
+    role: 'Project lead · design, integration and software',
     stack: ['Python', 'Raspberry Pi 4B', 'Arduino', 'Vacuum instrumentation', 'CAD'],
     details: [
-      'Designed a custom stainless-steel chamber with support from the Cambridge workshop.',
-      'Built a distributed control architecture using a Raspberry Pi 4B and two Arduino microcontrollers.',
-      'Developed a Python graphical interface for monitoring and controlling system functions.',
-      'Integrated pressure measurement and supporting electronics into the experimental setup.'
+      'I designed the stainless-steel vacuum chamber with fabrication support from a Cambridge workshop.',
+      'I integrated pressure instrumentation with two Arduino boards and a Raspberry Pi.',
+      'I wrote a Python desktop interface that converts raw readings into pressure values and plots them over time.'
     ],
-    outcome: 'Successfully generated plasma. Neutron production was not achieved; this is an important distinction in the project’s experimental outcome.',
-    learning: 'The project developed practical experience in system integration, instrumentation, electrical noise, safety-conscious prototyping and the gap between a successful subsystem demonstration and a validated experimental result.',
-    linkLabel: 'Project repository (private)',
-    link: ''
+    technicalSections: [{
+      title: 'Following one measurement',
+      intro: 'A point on the pressure chart represents work across three parts of the project.',
+      bullets: [
+        'The instrument produces a signal that changes with pressure.',
+        'The embedded electronics pass readings to the desktop software.',
+        'The interface converts the readings and shows how pressure changes over time.'
+      ]
+    }],
+    outcome: 'I achieved plasma during the EPQ. The experiment did not demonstrate nuclear fusion or neutron production.',
+    learning: 'The most important distinction was between what I could see and what I could prove. The visible plasma was a milestone in its own right. A claim of fusion would have required separate experimental evidence.',
+    linkLabel: 'American Nuclear Society · August 2024',
+    link: 'https://www.ans.org/news/article-6304/teenagers-school-project-achieves-plasma/'
   },
   {
     slug: 'neutron-transport',
