@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { existsSync } from 'node:fs';
 interface Props { slug: string }
 const {slug} = Astro.props;
@@ -18,14 +19,14 @@ const file = ['webp','jpg','png','jpeg'].map(ext => '/images/projects/' + slug +
 {caption && <figure>
   {file ? <a href={file}><img loading="lazy" src={file} alt={caption}/></a> :
     <div class="pending">
-      <svg width="35" height="28" viewBox="0 0 35 28" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="1" width="33" height="26" rx="3"/><circle cx="24" cy="8" r="3"/><path d="M2 23L12 12L19 19L24 15L34 24"/></svg>
+      <Icon name="image"/>
       <span>Image pending</span>
     </div>}
   <figcaption>{caption}</figcaption>
 </figure>}
 <style>
 figure{margin:0 0 2.4rem}
-img{display:block;width:100%;height:auto;border-radius:6px}
-.pending{display:flex;align-items:center;justify-content:center;gap:1rem;min-height:110px;border:1px dashed var(--gold);background:var(--panel);color:var(--gold);font:14px var(--mono)}
+img{display:block;width:100%;height:auto;border-radius:24px}
+.pending{display:flex;align-items:center;justify-content:center;gap:1rem;min-height:110px;border-radius:24px;border:1px dashed var(--line);background:var(--panel);color:var(--gold);font:14px var(--mono)}
 figcaption{margin-top:.7rem;font-size:15px;color:var(--muted)}
 </style>

@@ -11,15 +11,34 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101b2c" />
+    <meta name="theme-color" content="#11141e" />
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>
   <body>
     <slot />
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const links = document.querySelector<HTMLElement>('.navlinks');
+      function showMenu(open: boolean) {
+        menu?.setAttribute('aria-expanded', String(open));
+        links?.classList.toggle('open', open);
+      }
+      menu?.addEventListener('click', () => showMenu(!links?.classList.contains('open')));
+      links?.addEventListener('click', () => showMenu(false));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && links?.classList.contains('open')) {
+          showMenu(false);
+          menu?.focus();
+        }
+      });
+      document.addEventListener('click', event => {
+        if (event.target instanceof Element && !event.target.closest('.nav')) showMenu(false);
+      });
+    </script>
   </body>
 </html>

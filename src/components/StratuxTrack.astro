@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { existsSync } from 'node:fs';
 const available = existsSync('public/tracks/stratux.kml');
 ---
@@ -6,11 +7,11 @@ const available = existsSync('public/tracks/stratux.kml');
   <h2>Training flight track</h2>
   <div class="track">
     <strong>Tecnam P2008 · PPL training</strong>
-    {available ? <p><a class="text-link" download href="/tracks/stratux.kml">Download GPS track (KML) ↓</a></p>
+    {available ? <p><a class="text-link" download href="/tracks/stratux.kml">Download GPS track (KML) <Icon name="download"/></a></p>
       : <p>A recorded GPS track will be available to download here once the GPS track has been reviewed for publication.</p>}
   </div>
 </section>
 <style>
-  .track { padding: 1.25rem; border: 1px dashed currentColor; border-radius: .75rem; }
+  .track { padding: 1.25rem; border: 1px solid var(--line); border-radius: 1.5rem; }
   .track p { margin: .6rem 0 0; }
 </style>
