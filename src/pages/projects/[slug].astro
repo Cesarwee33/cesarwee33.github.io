@@ -107,7 +107,8 @@ const photos = [
             </div>
             <h2>Making the case for a school laboratory project</h2>
             <p>Before I could order a single part, I had to persuade my school that the project was worth funding and that I understood the risks. I prepared a proposal, a brochure with renders and a separate risk assessment. Each document answered a different question. What would I learn? What would the finished apparatus look like? Which risks would the school be taking on?</p>
-            <p>The school approved £5,000, a quarter of my initial estimate. That decision changed my design brief. I now had to work out which parts needed custom fabrication, which I could buy second-hand and how much flexibility I would have if something arrived faulty.</p>
+            <p>The school approved £5,000, around a quarter of the initial amount requested. That forced a practical redesign of the purchasing plan: I specified the chamber around the available budget, commissioned custom components and sourced suitable vacuum equipment second-hand.</p>
+            <p>The chamber was the largest fabrication challenge. A ready-made vacuum vessel would have consumed the entire budget, so I produced CAD drawings for custom stainless-steel hemispheres and flanges. The Cambridge Engineering Department supported the fabrication and welding. In a later interview with Canale Energia, I described reducing the chamber fabrication cost to a little over £700 by tailoring the geometry and simplifying the flange layout.</p>
             <h2>Three designs, one purchasing list</h2>
             <p>I kept a spreadsheet alongside the CAD model. Every proposed component had a supplier, a unit price and a delivery status. Changing the model meant revisiting the spreadsheet, particularly when a revision created more work for the machine shop.</p>
             {['The first concept used a cylindrical chamber. It helped me communicate the overall idea before I had settled on a practical design.', 'The second design moved closer to the shape I eventually built. I reviewed how each custom feature affected the amount of machining and welding.', 'In the final revision I simplified the fabrication work. I used the model as a reference when ordering parts and checking the assembly.'].map((note,i) => (
@@ -125,6 +126,11 @@ const photos = [
             <p>One of the controllers I bought second-hand would not power on. The manufacturer examined it and confirmed that it was beyond repair. I had saved money on the purchase, but the fault put the schedule at risk and forced me to plan for an alternative system.</p>
             <p>Two replacement controllers later proved functional, so I could return to the original design. A separate gauge controller suffered recurring electrical faults. Those experiences changed how I think about procurement. A part can be delivered, paid for and still weeks away from being usable.</p>
             <figure class="epq"><a href={photos[10].src}><img loading="lazy" src={photos[10].src} alt={photos[10].caption}/></a><figcaption>The assembled system and its supporting instrumentation.</figcaption></figure>
+            <h2>Building the control electronics around failed hardware</h2>
+            <p>Budget constraints meant relying on second-hand instrumentation. When a pressure-gauge controller failed beyond repair, I designed a replacement rather than abandoning the measurement system. I produced the circuit designs, sourced components and assembled three prototypes before arriving at a working controller. The development took approximately two weeks.</p>
+            <p>This became one of the most valuable parts of the project: the mechanical design, vacuum equipment and control electronics could not be treated as independent purchases. Each subsystem had to work with the others, and a failure in one could stop the entire experiment.</p>
+            <h2>From the laboratory to the Cambridge Science Festival</h2>
+            <p>I presented the apparatus at the Cambridge Science Festival after transporting it to the University of Cambridge Engineering Department. The fusor operated during the event and gave visitors an opportunity to see the apparatus and plasma demonstration. The project was also discussed in interviews with Red Hot Cyber and The Galactic Explorer, and covered by Canale Energia.</p>
             <h2>Designing the monitoring interface</h2>
             <p>I wanted to compare what I saw through the viewport with what the instruments were reporting. I wrote a Python application for a Raspberry Pi and connected two Arduino boards over serial links. I also made a custom 3D-printed camera mount.</p>
             <p>The interface had three distinct jobs. The gauges showed the current readings, the status panel showed which functions were active, and the plotting controls let me choose which measurements to compare. The screenshots below come from the interface manual in my EPQ. They illustrate the software layout rather than a recorded experimental run.</p>
@@ -133,7 +139,18 @@ const photos = [
             <p>{project.outcome} Equipment failures used up time I had set aside for the remaining experiments. I concluded the project in June 2024 and received an A* for the Extended Project Qualification.</p>
             <h2>What I would change</h2>
             <p>I would add a separate acceptance check to the purchasing record. Alongside price and delivery date, I would record when each part was tested, what evidence showed that it worked and which other tasks depended on it. That would have made the risk from the controller visible much earlier.</p>
-            <p>All 14 images are from my June 2024 EPQ artefact report. Select any image to view it at full size.</p>
+            <h2>Project archive and coverage</h2>
+            <p>The gallery contains the 14 images already published with my EPQ artefact report: the plasma discharge, CAD and design iterations, chamber fabrication, assembled apparatus and monitoring interface.</p>
+            <ul class="resource-list">
+              <li><a href="https://www.linkedin.com/posts/cesare-mencarini-624449249_nuclear-fusion-reactor-phase-1-complete-activity-7110388091592306688-LGC8" target="_blank" rel="noreferrer">LinkedIn · Phase 1 complete: achieving plasma</a></li>
+              <li><a href="https://lnkd.in/dPD2GJXF" target="_blank" rel="noreferrer">Assembly video</a></li>
+              <li><a href="https://lnkd.in/dS9Ay4sN" target="_blank" rel="noreferrer">EPQ project report (PDF)</a></li>
+              <li><a href="https://lnkd.in/diFuuBH9" target="_blank" rel="noreferrer">Project safety assessment (PDF)</a></li>
+              <li><a href="https://www.redhotcyber.com/post/intervista-a-cesare-mencarini-un-hacker-di-17-anni-he-ha-creato-un-reattore-nucleare-al-college/" target="_blank" rel="noreferrer">Red Hot Cyber · Interview</a></li>
+              <li><a href="https://astronomo04.wordpress.com/2024/08/28/cesare-mencarini-building-a-fusor-for-high-school-project-exclusive-interview/" target="_blank" rel="noreferrer">The Galactic Explorer · Interview</a></li>
+              <li><a href="https://www.canaleenergia.com/rubriche/efficienza-energetica/il-primo-reattore-a-fusione-costruito-in-ambito-scolastico-e-italiano/" target="_blank" rel="noreferrer">Canale Energia · Interview and technical coverage</a></li>
+            </ul>
+            <p>All 14 gallery images are from my June 2024 EPQ artefact report. Select any image to view it at full size.</p>
           </article>
         ) : (<div>
         <ProjectImage slug={project.slug} />
@@ -192,5 +209,7 @@ table{width:100%;border-collapse:collapse;font:.9375rem/1.5 var(--mono)}th,td{te
 .epq-story .study img,.epq-story .screen img{max-width:100%;width:auto;margin:auto}
 .epq-story .study a{display:block;background:white;border-radius:8px;padding:.7rem}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:1rem;padding:1.4rem 0;border-block:1px solid currentColor;font-size:.95rem}
+.resource-list{padding-left:1.2rem;line-height:1.9}
+.resource-list a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .facts strong{display:block;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.4}
 </style>
