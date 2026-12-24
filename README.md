@@ -47,17 +47,11 @@ The Fusor gallery lives in `public/images/fusor/`. The Robotics & Embedded Contr
 | `water-quality.webp` | Water sample form and classification result |
 | `radiation-analysis.webp` | Notebook figure with units and source labels |
 | `monte-carlo.webp` | Monty Hall results across door counts |
-| `telemetry-framework.webp` | CPU load and temperature dashboard |
 | `home-automation.webp` | Environmental readings and printer progress |
 | `youdrink.webp` | Venue details and reservation confirmation |
-| `task-manager.webp` | Task list before and after a restart |
-| `scone-interface.webp` | Desktop interface overview |
-| `rocket-visualisation.webp` | 3D canvas and data panel |
-| `render-studies.webp` | A frame from the lighting study |
-| `identity-verification.webp` | Example output with fictitious identities |
 
 For a Stratux route download, add a reviewed `public/tracks/stratux.kml`. Everything under public is downloadable. Check location metadata, identifiers and account information before committing any image or track.
 
 ## Editorial structure
 
-The first six items in [projects.ts](src/data/projects.ts) are featured. The next six appear under software and experiments, followed by earlier studies. Preserve existing slugs to keep published links working. Check both the project index and a detail page after changing the template.
+The first six items in [projects.ts](src/data/projects.ts) are featured. The remaining projects appear under Software & experiments. Preserve existing slugs to keep published links working. Check both the project index and a detail page after changing the template.

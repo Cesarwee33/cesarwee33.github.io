@@ -228,32 +228,8 @@ export const projects = [
     "linkLabel": ""
   },
   {
-    "slug": "telemetry-framework",
-    "number": "09",
-    "category": "SYSTEMS SOFTWARE",
-    "title": "Real-time telemetry framework",
-    "short": "A C++ service sends host measurements to a Flutter client that creates a chart for each sensor.",
-    "description": "I used CPU load and temperature to explore how to support new measurements without designing a new screen for each sensor.",
-    "role": "Backend and dashboard development",
-    "stack": [
-      "C++20",
-      "Flutter",
-      "Crow",
-      "WebSockets"
-    ],
-    "details": [
-      "The manager collects the latest reading from each registered sensor.",
-      "An HTTP endpoint exposes a snapshot. A WebSocket streams the same name, value and unit structure.",
-      "The client groups readings by sensor name and stores up to 100 samples for each chart."
-    ],
-    "outcome": "The example uses host metrics to demonstrate a reusable display pattern. The separate flight telemetry system explores recording and simulated aircraft data.",
-    "learning": "The plot uses arrival time. A delayed batch can look like a pause in measurement, so I would preserve acquisition time alongside receipt time.",
-    "link": "",
-    "linkLabel": ""
-  },
-  {
     "slug": "home-automation",
-    "number": "10",
+    "number": "09",
     "category": "CONNECTED DEVICES",
     "title": "Workshop monitoring",
     "short": "A Flutter dashboard combines environmental readings with printer progress while a C++ service records MQTT messages.",
@@ -277,7 +253,7 @@ export const projects = [
   },
   {
     "slug": "youdrink",
-    "number": "11",
+    "number": "10",
     "category": "MOBILE DEVELOPMENT",
     "title": "YouDrink",
     "short": "A Flutter client that takes a user from finding a venue to receiving a reservation decision.",
@@ -297,114 +273,5 @@ export const projects = [
     "learning": "I would test the ambiguous case where a user taps twice during a slow response. The interface should show a pending request and prevent duplicate submissions.",
     "link": "",
     "linkLabel": ""
-  },
-  {
-    "slug": "task-manager",
-    "number": "12",
-    "category": "MOBILE DEVELOPMENT",
-    "title": "Local task manager",
-    "short": "A small Flutter app explores the difference between an empty list and a first launch.",
-    "description": "I wanted the app to remember a deliberate choice to remove every task. A first-time user should see examples, but an existing user who deleted everything should see an empty list.",
-    "role": "Interface and local persistence",
-    "stack": [
-      "Flutter",
-      "Hive",
-      "Dart"
-    ],
-    "details": [
-      "The app opens its local storage box before rendering the first screen.",
-      "Each task stores its text and completion state. The screen writes changes after an edit.",
-      "The initialisation code checks whether a saved key exists before creating example tasks."
-    ],
-    "outcome": "The prototype supports adding, completing and deleting tasks with local persistence.",
-    "learning": "The most revealing check is to delete the last item, close the app and reopen it. That one action exercises both storage and first-launch behaviour.",
-    "link": "",
-    "linkLabel": ""
-  },
-  {
-    "slug": "scone-interface",
-    "number": "13",
-    "category": "RESEARCH SOFTWARE",
-    "title": "SCONE desktop interface",
-    "short": "An early Python interface study around an existing scientific application.",
-    "description": "I explored how to separate desktop presentation from the underlying simulation package. The distinction is especially important when describing a contribution to an existing codebase.",
-    "role": "Python interface development",
-    "stack": [
-      "Python",
-      "SCONE",
-      "Desktop UI"
-    ],
-    "details": [
-      "I organised the entry point, interface class and application adapter into separate files.",
-      "I kept the interface-specific source identifiable alongside the original package."
-    ],
-    "outcome": "The archive preserves a desktop prototype. The SCONE solver belongs to its upstream authors.",
-    "learning": "An interface should make clear which settings it owns and which behaviour comes from the underlying application.",
-    "linkLabel": "",
-    "link": ""
-  },
-  {
-    "slug": "rocket-visualisation",
-    "number": "14",
-    "category": "VISUALISATION",
-    "title": "Rocket interface study",
-    "short": "Desktop experiments with a 3D canvas, typography and data panels.",
-    "description": "This early prototype explored how a three-dimensional view could sit alongside numerical information in a desktop window.",
-    "role": "Interface prototyping",
-    "stack": [
-      "Python",
-      "VTK",
-      "CustomTkinter"
-    ],
-    "details": [
-      "I isolated the rendering canvas in a small visualisation experiment.",
-      "I explored colours, fonts and the layout of a data page separately from the renderer."
-    ],
-    "outcome": "The work covers the visual interface. It does not contain a validated flight model.",
-    "learning": "Separating rendering from presentation made it possible to review the two parts independently.",
-    "linkLabel": "",
-    "link": ""
-  },
-  {
-    "slug": "render-studies",
-    "number": "15",
-    "category": "DIGITAL DESIGN",
-    "title": "3D rendering studies",
-    "short": "A frame sequence preserves a candle-flame study from a fuel barrel scene.",
-    "description": "For a moving light source, a single still gives an incomplete picture. A frame sequence makes it possible to compare the same part of a scene at successive moments.",
-    "role": "Visualisation study",
-    "stack": [
-      "3D modelling",
-      "Rendering"
-    ],
-    "details": [
-      "The archive groups individual rendered frames by scene.",
-      "Sequential numbering lets me compare adjacent frames and inspect changes in the lighting."
-    ],
-    "outcome": "The surviving material documents the rendered output. The original scene settings are outside this case study.",
-    "learning": "I would keep an editable scene and a short preview alongside future frame exports so that another person can inspect the work easily.",
-    "linkLabel": "",
-    "link": ""
-  },
-  {
-    "slug": "identity-verification",
-    "number": "16",
-    "category": "COURSEWORK",
-    "title": "Identity and signature verification",
-    "short": "A group coursework project modelling trust relationships in Python.",
-    "description": "Our team explored why a signature check and a decision to trust an identity are separate steps. We used a simplified public key infrastructure as the setting for the exercise.",
-    "role": "Group coursework",
-    "stack": [
-      "Python",
-      "PKI"
-    ],
-    "details": [
-      "We represented the relationships between certificates and a trust anchor.",
-      "We separated the question of who signed a message from whether the signer belonged to a trusted chain."
-    ],
-    "outcome": "The result is an educational verifier with a deliberately limited scope. It is not a production identity service.",
-    "learning": "The useful distinction is between a technically valid signature and the context in which the identity is trusted.",
-    "linkLabel": "",
-    "link": ""
   }
 ];

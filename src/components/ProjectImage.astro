@@ -9,14 +9,8 @@ const captions: Record<string,string> = {
   "water-quality": "Water sample form and classification result",
   "radiation-analysis": "Notebook figure with units and source labels",
   "monte-carlo": "Monty Hall results across door counts",
-  "telemetry-framework": "CPU load and temperature dashboard",
   "home-automation": "Environmental readings and printer progress",
   "youdrink": "Venue details and reservation confirmation",
-  "task-manager": "Task list before and after a restart",
-  "scone-interface": "Desktop interface overview",
-  "rocket-visualisation": "3D canvas and data panel",
-  "render-studies": "A frame from the lighting study",
-  "identity-verification": "Example output with fictitious identities"
 };
 const caption = captions[slug];
 const file = ['webp','jpg','png','jpeg'].map(ext => '/images/projects/' + slug + '.' + ext).find(path => existsSync('public' + path));

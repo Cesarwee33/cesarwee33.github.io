@@ -61,10 +61,9 @@ import { projects } from '../data/projects';
             </a>
           ))}
         </div>
-        {['Software & experiments', 'Earlier studies & coursework'].map((group, i) => (
           <section class="more-work">
-            <h2>{group}</h2>
-            {projects.slice(i === 0 ? 6 : 12, i === 0 ? 12 : undefined).map(project => (
+            <h2>Software &amp; experiments</h2>
+            {projects.slice(6).map(project => (
               <a class="work-row" href={`/projects/${project.slug}/`}>
                 <span class="label">{project.number}</span>
                 <div><h3>{project.title}</h3><p>{project.short}</p></div>
@@ -72,7 +71,6 @@ import { projects } from '../data/projects';
               </a>
             ))}
           </section>
-        ))}
       </div>
     </section>
 
