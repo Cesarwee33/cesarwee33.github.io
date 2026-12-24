@@ -51,57 +51,50 @@ export const projects = [
     slug: 'stratux',
     number: '03',
     category: 'AEROSPACE · EMBEDDED SYSTEMS',
-    title: 'Stratux EU — custom hardware & traffic analysis',
-    short: 'A customised European Stratux receiver with a bespoke enclosure, SkyDemon connectivity fix, GDL 90 processing and independent traffic-conflict analysis.',
-    description: 'Integrated and configured an open-source Stratux EU aviation traffic receiver around a Raspberry Pi, European-band radio hardware and GPS. My contribution focused on the physical implementation, custom enclosure, cockpit integration and additional software around the receiver — including a local keep-alive service and Python traffic-analysis tools.',
-    role: 'Hardware integration, enclosure design and supplementary software',
-    stack: ['Raspberry Pi 4', 'Python', '1090 MHz ADS-B', '868 MHz OGN/FLARM', 'u-blox NEO-M8', 'GDL 90', 'UDP', 'systemd', 'KML/CSV/JSONL'],
+    title: 'Stratux EU — from receiver to flight log',
+    short: 'I built a portable receiver for my PPL training and used it for about 10 hours in a Tecnam P2008.',
+    description: 'The receiver was running, but the tablet stopped receiving traffic updates. Tracking down that interruption became the most instructive part of building my own portable Stratux EU setup.',
+    role: 'Hardware integration, enclosure design and Python development',
+    stack: ['Raspberry Pi 4', 'Python', 'GDL 90', 'Fusion 360', '1090 MHz ADS-B', '868 MHz OGN/FLARM', 'u-blox NEO-M8', 'UDP', 'systemd', 'KML/CSV/JSONL'],
     details: [
-      'Selected, sourced, assembled and configured the Raspberry Pi, 1090 MHz ADS-B and 868 MHz OGN/FLARM reception hardware, together with a u-blox NEO-M8 GPS receiver and antenna.',
-      'Designed and fabricated a custom enclosure to package the electronics into a practical portable unit.',
-      'Integrated the receiver with SkyDemon over the local Wi-Fi network and worked with its GDL 90 data interface.',
-      'Diagnosed a connectivity issue in which the receiver treated the tablet application as idle, interrupting the expected stream of data.',
-      'Wrote an additional local keep-alive service that generates heartbeat traffic locally to keep the application session active and prompt continued GDL 90 output to SkyDemon.',
-      'Developed supplementary Python tooling to inspect and forward GDL 90 UDP traffic, independently of the upstream Stratux receiver implementation.',
-      'Implemented traffic-conflict analysis using geographic distance (Haversine), relative motion and Closest Point of Approach (CPA) calculations.',
-      'Added traffic-alert logic based on relative bearing, range, altitude separation and predicted CPA.',
-      'Built flight-data logging utilities to export ownship GPS tracks and related data in CSV, JSONL and KML formats, with Linux systemd integration for automatic service startup.'
+      'I selected and assembled a Raspberry Pi 4, radio hardware for 1090 MHz ADS-B and 868 MHz OGN/FLARM, and a u-blox NEO-M8 GPS receiver.',
+      'I designed the enclosure in Autodesk Fusion 360 and 3D-printed it myself. Reusing my Raspberry Pi 4 kept the additional hardware cost to about €60.',
+      'I connected the receiver to SkyDemon over Wi-Fi and wrote separate Python tools for traffic analysis and flight logging.'
     ],
     technicalSections: [
       {
-        title: 'GDL 90 connectivity & keep-alive',
-        intro: 'A practical interoperability fix for the connection between Stratux and SkyDemon.',
+        title: 'Why the tablet went quiet',
+        intro: 'I traced the interruption to the receiver treating the tablet as an inactive client.',
         bullets: [
-          'Investigated why the tablet was being treated as a sleeping or inactive client.',
-          'Added a small service that sends heartbeat packets to the local endpoint, stimulating the receiver software to maintain its client activity and continue transmitting GDL 90 data.',
-          'Kept this change separate from the core Stratux project rather than presenting it as an original implementation of the receiver software.'
+          'I inspected the GDL 90 data stream and forwarded UDP messages to a local listener for analysis.',
+          'I wrote a separate keep-alive service that sent local heartbeat messages to maintain the session.',
+          'Keeping the workaround separate meant I could leave the upstream receiver software unchanged.'
         ]
       },
       {
-        title: 'Traffic-conflict analysis',
-        intro: 'Supplementary Python processing of traffic data to estimate relative aircraft motion.',
+        title: 'Two aircraft at the same distance',
+        intro: 'One aircraft could be approaching while another is moving away. A range reading alone cannot tell those situations apart.',
         bullets: [
-          'Extracted and processed traffic information from GDL 90 messages.',
-          'Used Haversine distance calculations to estimate separation between geographic positions.',
-          'Combined relative position and velocity to estimate Closest Point of Approach (CPA).',
-          'Generated advisory traffic alerts using relative bearing, range, altitude difference and predicted CPA.'
+          'I used the Haversine formula to estimate the current distance between two reported positions.',
+          'I compared the aircraft tracks and speeds to estimate when horizontal separation would be smallest if both continued at constant velocity. This is the closest point of approach, or CPA.',
+          'I combined the estimate with relative bearing and altitude separation to generate experimental traffic callouts. A turn or an outdated position can change the prediction.'
         ]
       },
       {
-        title: 'Flight-data logging',
-        intro: 'Supporting tools for recording and reviewing ownship position data.',
+        title: 'Reviewing a flight afterwards',
+        intro: 'I separated the receiving aircraft’s own GPS track from the surrounding traffic reports so I could review the route independently.',
         bullets: [
-          'Logged GPS information to CSV and JSONL formats.',
-          'Exported track data as KML for review in mapping applications.',
-          'Used systemd services to automate execution on the Raspberry Pi.'
+          'CSV puts individual samples into columns for plotting. JSONL preserves structured records for later analysis.',
+          'KML turns the recorded positions into a route that can be opened in a mapping application.',
+          'I used systemd to start the logging and analysis services on the Raspberry Pi.'
         ]
       }
     ],
-    attribution: 'The receiver is based on the open-source Stratux project and its community-developed European configuration. I did not write the core Stratux receiver software. My work was the hardware selection and assembly, custom enclosure, configuration and integration, plus the supplementary keep-alive, GDL 90 processing, traffic-analysis and logging tools described here.',
-    outcome: 'A working, custom-packaged European traffic receiver integrated with SkyDemon, complemented by independent software for connection maintenance, traffic-conflict estimation and flight-data logging.',
-    learning: 'This project developed practical skills in RF hardware integration, embedded Linux, UDP networking, binary aviation data protocols, geographic calculations and real-world system debugging. It also reinforced the importance of clearly separating upstream open-source functionality from original integration work and additions.',
-    linkLabel: 'StratuxCode repository',
-    link: 'https://github.com/Cesarwee33/StratuxCode'
+    attribution: 'Stratux and its European community provide the receiver software. I selected and integrated the hardware, designed the enclosure and wrote the supplementary connection, analysis and logging tools.',
+    outcome: 'I integrated the portable receiver with SkyDemon and built a separate way to analyse traffic and review recorded tracks. The traffic estimates are experimental and have not been validated for navigation or collision avoidance.',
+    learning: 'I learnt to investigate three questions separately. Is the receiver collecting data? Is the tablet still receiving it? What assumptions does my software make when it interprets a report?',
+    linkLabel: 'Upstream Stratux project',
+    link: 'https://github.com/stratux/stratux'
   },
   {
     slug: 'flight-data',
