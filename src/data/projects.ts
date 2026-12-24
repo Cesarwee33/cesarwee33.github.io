@@ -173,9 +173,10 @@ export const projects = [
       'Designed and built a 3D-printed, Wall-E-inspired robot with a rotating head and speaker.',
       'Developed Arduino firmware for sensor acquisition, serial communication and actuator control in experimental hardware.',
       'Iterated mechanical parts and enclosures through CAD and additive manufacturing.',
-      'Participated in a coral-bleaching research robotics competition, placing third.'
+      'Designed a 3D-printed robot for CorallaMiB, a coral-bleaching research competition at Università degli Studi di Milano-Bicocca; the project included a dissertation on marine ecosystems and global warming.',
+      'The team placed third and received an invitation to a university-owned marine research centre in the Maldives.'
     ],
-    outcome: 'The work spans physical prototypes, microcontroller firmware and competition-based engineering design.',
+    outcome: 'The work spans physical prototypes, microcontroller firmware and competition-based engineering design. CorallaMiB placed third; the award included an invitation to a marine research centre in the Maldives.',
     learning: 'Repeated build-test-iterate cycles developed an appreciation for the interaction between mechanical constraints, electronics, firmware and user-facing behaviour.',
     linkLabel: 'GitHub profile',
     link: 'https://github.com/Cesarwee33'
