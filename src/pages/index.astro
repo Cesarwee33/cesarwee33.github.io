@@ -93,6 +93,22 @@ import { projects } from '../data/projects';
             <div class="principle"><span class="num">03</span><div><h3>Test honestly</h3><p>Measure outcomes, document limitations and use failures as information for the next iteration.</p></div></div>
           </div>
         </div>
+        <section id="early-projects" class="pair-section" aria-labelledby="early-title">
+          <h3 id="early-title">Early projects <span class="chip">Ages 12–16</span></h3>
+          <div class="pair">
+            <article class="timeline-card">
+              <div class="tag"><Icon name="06"/>Robotics</div>
+              <h4>WALL·E-inspired robot</h4>
+              <p>How much personality could I give a robot with a turn of the head and a little sound? I used an Arduino, a rotating 3D-printed head and a speaker to experiment with movement and timing.</p>
+              <a href="/projects/robotics-control/">Explore robotics and control <Icon name="next"/></a>
+            </article>
+            <article class="timeline-card">
+              <div class="tag"><Icon name="code"/>Python</div>
+              <h4>Jarvis voice assistant</h4>
+              <p>With Jarvis, I wanted to ask my computer a question out loud and hear it answer. I connected speech recognition to Python commands so Jarvis could look up a topic on Wikipedia and read the answer back.</p>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -105,8 +121,23 @@ import { projects } from '../data/projects';
         <div class="timeline">
           <article class="timeline-card"><div class="tag"><Icon name="code"/>Computational</div><h3>Scientific computing</h3><p>Python, Fortran, C++, numerical methods, Monte Carlo modelling, data analysis and visualisation.</p></article>
           <article class="timeline-card"><div class="tag"><Icon name="cube"/>Physical systems</div><h3>Electronics & control</h3><p>Raspberry Pi, Arduino, sensors, serial communication, instrumentation and embedded systems.</p></article>
-          <article class="timeline-card"><div class="tag"><Icon name="build"/>Design & build</div><h3>Mechanical prototyping</h3><p>CAD, Rhino, KeyShot, 3D printing, mechanical integration and iterative hardware development.</p></article>
+          <article class="timeline-card"><div class="tag"><Icon name="build"/>Design & build</div><h3>Mechanical prototyping</h3><p>Fusion 360, Rhino, KeyShot, 3D printing, mechanical integration and iterative hardware development.</p></article>
         </div>
+        <section class="pair-section" id="printing" aria-labelledby="printing-title">
+          <h3 id="printing-title">3D printers &amp; software</h3>
+          <div class="pair">
+            <article class="timeline-card">
+              <div class="tag"><Icon name="cube"/>Filament · FDM</div>
+              <h4>Ultimaker 2 &amp; Ultimaker 3</h4>
+              <p>I use Cura to slice models for the UM2 and UM3, adjusting layer height, supports and infill to suit each part.</p>
+            </article>
+            <article class="timeline-card">
+              <div class="tag"><Icon name="build"/>Resin · SLA</div>
+              <h4>Formlabs Form 2</h4>
+              <p>I use PreForm to orient parts and place supports before printing in resin. After printing, I wash and post-cure the parts.</p>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -130,4 +161,12 @@ import { projects } from '../data/projects';
 .work-row .arrow{position:static;color:var(--gold)}
 .work-row:hover h3,.work-row:focus-visible h3{color:var(--gold)}
 @media(max-width:760px){.work-row{grid-template-columns:2rem minmax(0,1fr) 2.8rem;gap:.65rem}.work-row span:nth-child(3){display:none}}
+
+.pair-section { margin-top:clamp(32px,5vw,64px); scroll-margin-top:110px }
+.pair-section > h3 { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin:0 0 20px }
+.pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:16px }
+.pair h4 { margin:22px 0 10px; font:600 clamp(1.3rem,2vw,1.65rem)/1.2 var(--display,sans-serif); letter-spacing:-.03em }
+.pair p { margin:0; color:var(--muted); line-height:1.65 }
+.pair a { display:inline-flex; align-items:center; gap:8px; margin-top:16px; color:var(--primary); font-weight:600 }
+.pair a:hover { text-decoration:underline }
 </style>
