@@ -71,6 +71,16 @@ const photos = [
     "caption": "Selecting variables for the data display"
   }
 ];
+const updatePhotos = [
+  { src: '/images/fusor/optimised/IMG_8986.webp', caption: 'Custom 3D-printed mounting hardware fitted around the chamber instrumentation.' },
+  { src: '/images/fusor/optimised/IMG_8987.webp', caption: 'A purpose-built trolley for moving the assembled vacuum apparatus.' },
+  { src: '/images/fusor/optimised/IMG_8988.webp', caption: 'Vacuum foreline pump and the external relay-control modification.' },
+  { src: '/images/fusor/optimised/IMG_8989.webp', caption: 'Electronics enclosure containing the Arduino-based data-acquisition and control hardware.' },
+  { src: '/images/fusor/optimised/IMG_8990.webp', caption: 'Custom pressure-reading electronics developed to interface the gauge with an Arduino.' },
+  { src: '/images/fusor/optimised/IMG_8991.webp', caption: 'Circuit schematic for the voltage-to-pressure converter.' },
+  { src: '/images/fusor/optimised/IMG_8992.webp', caption: 'Schematic for the MOSFET-based relay-control board.' },
+  { src: '/images/fusor/optimised/IMG_8993.webp', caption: 'Raspberry Pi camera module and cooling assembly mounted on a custom 3D-printed bracket.' }
+];
 ---
 <BaseLayout title={`${project.title} | Cesare Mencarini`} description={project.short}>
   <header class="topbar">
@@ -135,12 +145,15 @@ const photos = [
             <p>I wanted to compare what I saw through the viewport with what the instruments were reporting. I wrote a Python application for a Raspberry Pi and connected two Arduino boards over serial links. I also made a custom 3D-printed camera mount.</p>
             <p>The interface had three distinct jobs. The gauges showed the current readings, the status panel showed which functions were active, and the plotting controls let me choose which measurements to compare. The screenshots below come from the interface manual in my EPQ. They illustrate the software layout rather than a recorded experimental run.</p>
             {photos.slice(11).map(photo => <figure class="epq screen"><a href={photo.src}><img loading="lazy" src={photo.src} alt={photo.caption}/></a><figcaption>{photo.caption}</figcaption></figure>)}
+            <h2>Additional engineering updates</h2>
+            <p>Later project updates documented some of the supporting systems that are easy to miss in the main apparatus photographs: transport, pump control, electronics packaging, pressure measurement and camera integration. These images add that detail to the build record.</p>
+            <div class="epq-grid">{updatePhotos.map(photo => <figure class="epq"><a href={photo.src}><img loading="lazy" src={photo.src} alt={photo.caption}/></a><figcaption>{photo.caption}</figcaption></figure>)}</div>
             <h2>What the experiment established</h2>
             <p>{project.outcome} Equipment failures used up time I had set aside for the remaining experiments. I concluded the project in June 2024 and received an A* for the Extended Project Qualification.</p>
             <h2>What I would change</h2>
             <p>I would add a separate acceptance check to the purchasing record. Alongside price and delivery date, I would record when each part was tested, what evidence showed that it worked and which other tasks depended on it. That would have made the risk from the controller visible much earlier.</p>
             <h2>Project archive and coverage</h2>
-            <p>The gallery contains the 14 images already published with my EPQ artefact report: the plasma discharge, CAD and design iterations, chamber fabrication, assembled apparatus and monitoring interface.</p>
+            <p>The gallery now brings together the original EPQ report images and a further eight photographs and circuit drawings from my project updates, covering transport, pump control, electronics, pressure measurement and camera integration.</p>
             <ul class="resource-list">
               <li><a href="https://www.linkedin.com/posts/cesare-mencarini-624449249_nuclear-fusion-reactor-phase-1-complete-activity-7110388091592306688-LGC8" target="_blank" rel="noreferrer">LinkedIn · Phase 1 complete: achieving plasma</a></li>
               <li><a href="https://lnkd.in/dPD2GJXF" target="_blank" rel="noreferrer">Assembly video</a></li>
@@ -150,7 +163,7 @@ const photos = [
               <li><a href="https://astronomo04.wordpress.com/2024/08/28/cesare-mencarini-building-a-fusor-for-high-school-project-exclusive-interview/" target="_blank" rel="noreferrer">The Galactic Explorer · Interview</a></li>
               <li><a href="https://www.canaleenergia.com/rubriche/efficienza-energetica/il-primo-reattore-a-fusione-costruito-in-ambito-scolastico-e-italiano/" target="_blank" rel="noreferrer">Canale Energia · Interview and technical coverage</a></li>
             </ul>
-            <p>All 14 gallery images are from my June 2024 EPQ artefact report. Select any image to view it at full size.</p>
+            <p>Select any image to view it at full size. The additional project-update images are presented alongside the original EPQ material, with captions describing the subsystem or design shown.</p>
           </article>
         ) : (<div>
         <ProjectImage slug={project.slug} />
