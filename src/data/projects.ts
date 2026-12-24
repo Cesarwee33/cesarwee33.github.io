@@ -44,13 +44,13 @@ export const projects = [
     number: '03',
     category: 'AEROSPACE · EMBEDDED SYSTEMS',
     title: 'Stratux EU — from receiver to flight log',
-    short: 'I built a portable traffic receiver, investigated a SkyDemon connection issue and wrote Python tools to analyse aircraft tracks.',
+    short: 'I built a portable receiver for my PPL training and used it for about 10 hours in a Tecnam P2008.',
     description: 'The receiver was running, but the tablet stopped receiving traffic updates. Tracking down that interruption became the most instructive part of building my own portable Stratux EU setup.',
     role: 'Hardware integration, enclosure design and Python development',
-    stack: ['Raspberry Pi 4', 'Python', 'GDL 90', '1090 MHz ADS-B', '868 MHz OGN/FLARM', 'u-blox NEO-M8', 'UDP', 'systemd', 'KML/CSV/JSONL'],
+    stack: ['Raspberry Pi 4', 'Python', 'GDL 90', 'Fusion 360', '1090 MHz ADS-B', '868 MHz OGN/FLARM', 'u-blox NEO-M8', 'UDP', 'systemd', 'KML/CSV/JSONL'],
     details: [
       'I selected and assembled a Raspberry Pi 4, radio hardware for 1090 MHz ADS-B and 868 MHz OGN/FLARM, and a u-blox NEO-M8 GPS receiver.',
-      'I designed and fabricated a custom enclosure to keep the electronics together in a portable unit.',
+      'I designed the enclosure in Autodesk Fusion 360 and 3D-printed it myself. Reusing my Raspberry Pi 4 kept the additional hardware cost to about €60.',
       'I connected the receiver to SkyDemon over Wi-Fi and wrote separate Python tools for traffic analysis and flight logging.'
     ],
     technicalSections: [

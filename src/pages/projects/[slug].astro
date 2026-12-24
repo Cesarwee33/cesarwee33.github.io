@@ -1,4 +1,5 @@
 ---
+import StratuxTrack from '../../components/StratuxTrack.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { projects } from '../../data/projects';
 
@@ -29,7 +30,7 @@ const { project } = Astro.props;
     </section>
     <section class="shell detail-content">
       <div>
-        <div class="detail-block"><h2>Overview</h2><p>{project.description}</p></div>
+        <div class="detail-block"><h2>Overview</h2><p>{project.slug === 'stratux' ? 'I built the receiver in April 2026 and used it for around 10 flight hours during PPL training in a Tecnam P2008. Those hours reflect use of the receiver, not validation of the experimental traffic alerts.' : project.description}</p></div>
         <div class="detail-block"><h2>Engineering work</h2><ul>{project.details.map((item) => <li>{item}</li>)}</ul></div>
         {project.technicalSections && project.technicalSections.map((section) => (
           <div class="detail-block">
@@ -38,6 +39,7 @@ const { project } = Astro.props;
             <ul>{section.bullets.map((item) => <li>{item}</li>)}</ul>
           </div>
         ))}
+        {project.slug === 'stratux' && <StratuxTrack />}
         {project.attribution && <div class="detail-block"><h2>Open-source foundation & my contribution</h2><p>{project.attribution}</p></div>}
         <div class="detail-block"><h2>Outcome</h2><p>{project.outcome}</p></div>
         <div class="detail-block"><h2>Reflection</h2><p>{project.learning}</p></div>
