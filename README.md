@@ -6,7 +6,7 @@ A personal portfolio built with [Astro](https://astro.build/) and deployed to Gi
 
 ## Run locally
 
-Requirements: Node.js 22 or later.
+Requirements: Node.js >=22.23.4 and npm >=9.6.5.
 
 ```bash
 npm install
