@@ -1,5 +1,6 @@
 ---
 import Icon from '../components/Icon.astro';
+import BrandLink from '../components/BrandLink.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { projects } from '../data/projects';
 ---
@@ -27,7 +28,7 @@ import { projects } from '../data/projects';
             <p class="hero-copy">I’m Cesare Mencarini, an Aerospace Engineering student at Politecnico di Torino. I work across nuclear engineering, aerospace systems, embedded electronics and computational modelling — from first-principles code to physical prototypes.</p>
             <div class="hero-actions">
               <a class="button" href="#work">Explore selected work <Icon name="down"/></a>
-              <a class="button secondary" href="https://github.com/Cesarwee33" target="_blank" rel="noreferrer">GitHub profile <Icon name="external"/></a>
+              <BrandLink class="button secondary" href="https://github.com/Cesarwee33">GitHub profile</BrandLink>
             </div>
           </div>
           <aside class="hero-aside">
@@ -145,7 +146,7 @@ import { projects } from '../data/projects';
       <div class="shell">
         <div class="contact-panel">
           <div><div class="eyebrow">04 / Contact</div><h2>Let’s talk engineering.</h2><p>For research, postgraduate opportunities or technical collaboration.</p></div>
-          <a class="button" href="https://www.linkedin.com/in/cesare-mencarini-624449249/" target="_blank" rel="noreferrer">Find me on LinkedIn <Icon name="external"/></a>
+          <BrandLink class="button" href="https://www.linkedin.com/in/cesare-mencarini-624449249/">Find me on LinkedIn</BrandLink>
         </div>
       </div>
     </section>
