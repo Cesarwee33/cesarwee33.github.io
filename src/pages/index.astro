@@ -37,7 +37,7 @@ import { projects } from '../data/projects';
           </aside>
         </div>
         <div class="stats">
-          <div class="stat"><strong>6+</strong><span>Featured projects</span></div>
+          <div class="stat"><strong>{projects.length}</strong><span>Project studies</span></div>
           <div class="stat"><strong>8 years</strong><span>CAD & digital fabrication</span></div>
           <div class="stat"><strong>Hardware</strong><span>Built and tested</span></div>
           <div class="stat"><strong>Software</strong><span>Modelled and developed</span></div>
@@ -52,15 +52,27 @@ import { projects } from '../data/projects';
           <p class="section-intro">A selection of engineering work spanning experimental systems, numerical modelling, embedded software and applied machine learning.</p>
         </div>
         <div class="project-grid">
-          {projects.map((project) => (
+          {projects.slice(0, 6).map((project) => (
             <a class="project-card" href={`/projects/${project.slug}/`}>
-              <div class="card-top"><span class="card-number">{project.number} / 06</span><span class="card-category">{project.category}</span></div>
+              <div class="card-top"><span class="card-number">{project.number} / {projects.length}</span><span class="card-category">{project.category}</span></div>
               <h3>{project.title}</h3>
               <p>{project.short}</p>
               <div class="card-bottom"><div class="chips">{project.stack.slice(0,3).map((tag) => <span class="chip">{tag}</span>)}</div><span class="arrow">↗</span></div>
             </a>
           ))}
         </div>
+        {['Software & experiments', 'Earlier studies & coursework'].map((group, i) => (
+          <section class="more-work">
+            <h2>{group}</h2>
+            {projects.slice(i === 0 ? 6 : 12, i === 0 ? 12 : undefined).map(project => (
+              <a class="work-row" href={`/projects/${project.slug}/`}>
+                <span class="label">{project.number}</span>
+                <div><h3>{project.title}</h3><p>{project.short}</p></div>
+                <span class="label">{project.category}</span><span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </section>
+        ))}
       </div>
     </section>
 
@@ -119,3 +131,13 @@ import { projects } from '../data/projects';
     nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => nav.classList.remove('open')));
   </script>
 </BaseLayout>
+<style>
+.more-work{margin-top:4rem}
+.more-work h2{margin-bottom:1.75rem;font-size:clamp(1.6rem,3vw,2.4rem)}
+.work-row{display:grid;grid-template-columns:2rem minmax(0,1fr) 12rem 2rem;align-items:center;gap:1.4rem;border-top:1px solid var(--line);padding:1.45rem 0}
+.work-row h3{margin:0;font:600 1.22rem var(--display)}
+.work-row p{margin:.45rem 0 0;color:var(--muted);max-width:65ch;line-height:1.55}
+.work-row .arrow{position:static;color:var(--gold)}
+.work-row:hover h3,.work-row:focus-visible h3{color:var(--gold)}
+@media(max-width:720px){.work-row{grid-template-columns:1.6rem 1fr 1.5rem;gap:.65rem}.work-row span:nth-child(3){display:none}}
+</style>

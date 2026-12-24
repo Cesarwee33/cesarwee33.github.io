@@ -1,0 +1,37 @@
+---
+import { existsSync } from 'node:fs';
+interface Props { slug: string }
+const {slug} = Astro.props;
+const captions: Record<string,string> = {
+  "neutron-transport": "One-dimensional and two-dimensional notebook plots",
+  "stratux": "Portable receiver and 3D-printed enclosure",
+  "flight-data": "Flutter altitude chart during a simulated flight",
+  "water-quality": "Water sample form and classification result",
+  "radiation-analysis": "Notebook figure with units and source labels",
+  "monte-carlo": "Monty Hall results across door counts",
+  "telemetry-framework": "CPU load and temperature dashboard",
+  "home-automation": "Environmental readings and printer progress",
+  "youdrink": "Venue details and reservation confirmation",
+  "task-manager": "Task list before and after a restart",
+  "scone-interface": "Desktop interface overview",
+  "rocket-visualisation": "3D canvas and data panel",
+  "render-studies": "A frame from the lighting study",
+  "identity-verification": "Example output with fictitious identities"
+};
+const caption = captions[slug];
+const file = ['webp','jpg','png','jpeg'].map(ext => '/images/projects/' + slug + '.' + ext).find(path => existsSync('public' + path));
+---
+{caption && <figure>
+  {file ? <a href={file}><img loading="lazy" src={file} alt={caption}/></a> :
+    <div class="pending">
+      <svg width="35" height="28" viewBox="0 0 35 28" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="1" width="33" height="26" rx="3"/><circle cx="24" cy="8" r="3"/><path d="M2 23L12 12L19 19L24 15L34 24"/></svg>
+      <span>Image pending</span>
+    </div>}
+  <figcaption>{caption}</figcaption>
+</figure>}
+<style>
+figure{margin:0 0 2.4rem}
+img{display:block;width:100%;height:auto;border-radius:6px}
+.pending{display:flex;align-items:center;justify-content:center;gap:1rem;min-height:110px;border:1px dashed var(--gold);background:var(--panel);color:var(--gold);font:14px var(--mono)}
+figcaption{margin-top:.7rem;font-size:15px;color:var(--muted)}
+</style>
