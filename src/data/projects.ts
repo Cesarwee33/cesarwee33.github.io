@@ -24,7 +24,7 @@ export const projects = [
         'The interface converts the readings and shows how pressure changes over time.'
       ]
     }],
-    outcome: 'The fusor produced a sustained plasma discharge from June 2024 and was demonstrated at the Cambridge Science Festival. The experiment did not demonstrate nuclear fusion or neutron production. I received an A* for the EPQ.',
+    outcome: 'The fusor produced a sustained plasma discharge from June 2024 and was demonstrated at the Cambridge Science Festival. I did not achieve fusion. Time was limited, and I could not operate the required high-voltage power supply at school. I received an A* for the EPQ.',
     learning: 'The project taught me to treat the apparatus as an integrated engineering system: a change to the chamber affected fabrication, seals, procurement and schedule, while failures in off-the-shelf controllers forced me to develop custom electronics. It also reinforced the distinction between observing plasma and proving fusion, which would require separate neutron measurements.',
     linkLabel: 'American Nuclear Society · Project coverage',
     link: 'https://www.ans.org/news/article-6304/teenagers-school-project-achieves-plasma/'
@@ -163,25 +163,29 @@ export const projects = [
     "linkLabel": ""
   },
   {
-    slug: 'robotics-control',
-    number: '06',
-    category: 'ROBOTICS · ELECTRONICS',
-    title: 'Robotics & embedded control',
-    short: 'Hands-on prototyping across Arduino control, sensor integration, mechanical design and 3D-printed mechanisms.',
-    description: 'A collection of practical robotics and electronics work, from an Arduino-driven expressive robot to control electronics for a complex experimental vacuum system.',
-    role: 'Mechanical prototyping and embedded development',
-    stack: ['Arduino', 'C/C++', '3D printing', 'CAD', 'Sensors', 'Electronics'],
-    details: [
-      'Designed and built a 3D-printed, Wall-E-inspired robot with a rotating head and speaker.',
-      'Developed Arduino firmware for sensor acquisition, serial communication and actuator control in experimental hardware.',
-      'Iterated mechanical parts and enclosures through CAD and additive manufacturing.',
-      'Designed a 3D-printed robot for CorallaMiB, a coral-bleaching research competition at Università degli Studi di Milano-Bicocca; the project included a dissertation on marine ecosystems and global warming.',
-      'The team placed third and received an invitation to a university-owned marine research centre in the Maldives.'
+    "slug": "home-automation",
+    "number": "06",
+    "category": "CONNECTED DEVICES",
+    "title": "AutoHome",
+    "short": "A custom air sensor and a dashboard for two 3D printers share one Raspberry Pi display.",
+    "description": "I built AutoHome so I could check the air in my workshop and see how far each printer had progressed without switching between devices.",
+    "role": "Sensor hardware, Raspberry Pi integration and dashboard development",
+    "stack": [
+      "Raspberry Pi",
+      "HyperPixel 4.0",
+      "Flutter",
+      "MQTT",
+      "C++"
     ],
-    outcome: 'The work spans physical prototypes, microcontroller firmware and competition-based engineering design. CorallaMiB placed third; the award included an invitation to a marine research centre in the Maldives.',
-    learning: 'Repeated build-test-iterate cycles developed an appreciation for the interaction between mechanical constraints, electronics, firmware and user-facing behaviour.',
-    linkLabel: 'GitHub profile',
-    link: 'https://github.com/Cesarwee33'
+    "details": [
+      "I built a sensor unit that measures temperature, humidity and volatile organic compounds (VOCs).",
+      "The sensor interfaces directly with the Raspberry Pi running AutoHome. A HyperPixel 4.0 display shows the readings.",
+      "I built a Printers page that tracks print progress on my Ultimaker 3 and Formlabs Form 2."
+    ],
+    "outcome": "I can check room conditions and follow both print jobs from one display.",
+    "learning": "Room readings and print progress update at different rates. Separating them into two views lets me check each printer without crowding the sensor display.",
+    "link": "",
+    "linkLabel": ""
   },
   {
     "slug": "radiation-analysis",
@@ -231,32 +235,8 @@ export const projects = [
     "linkLabel": ""
   },
   {
-    "slug": "home-automation",
-    "number": "09",
-    "category": "CONNECTED DEVICES",
-    "title": "Workshop monitoring",
-    "short": "A Flutter dashboard combines environmental readings with printer progress while a C++ service records MQTT messages.",
-    "description": "I wanted to check room conditions and an active print from one screen. Environmental readings arrive as events, while the printer responds to periodic requests.",
-    "role": "Messaging, data logging and interface design",
-    "stack": [
-      "MQTT",
-      "Flutter",
-      "C++",
-      "HTTP"
-    ],
-    "details": [
-      "The overview displays temperature and humidity from an MQTT service.",
-      "A separate widget interprets printer state and elapsed and total job time.",
-      "The C++ logger records timestamp, topic and payload to CSV independently of the dashboard."
-    ],
-    "outcome": "The overview and printer widgets are implemented. The history screen is still a placeholder.",
-    "learning": "An idle printer, an unavailable printer and a stale response can look identical to a user. I would show when the last valid update arrived.",
-    "link": "",
-    "linkLabel": ""
-  },
-  {
     "slug": "youdrink",
-    "number": "10",
+    "number": "09",
     "category": "MOBILE DEVELOPMENT",
     "title": "YouDrink",
     "short": "A Flutter client that takes a user from finding a venue to receiving a reservation decision.",
